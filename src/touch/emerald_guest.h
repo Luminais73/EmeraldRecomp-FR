@@ -1,7 +1,7 @@
 // emerald_guest.h — read-only guest facts for the Emerald touch policy.
 //
 // Addresses come from the pinned pret/pokeemerald build that reproduces the
-// USA ROM (sha1 f3ae0881…, variants/emerald/symbols/pokeemerald_emerald_syms.txt);
+// FR ROM (remapped from USA, sha1 ca666651…, variants/emerald/symbols/pokeemerald_emerald_syms.txt);
 // struct offsets are from that revision's headers. Thumb function addresses
 // are listed with the Thumb bit clear, as they appear in function pointers
 // once masked. Everything here READS guest memory; the touch policy steers
@@ -61,9 +61,9 @@ constexpr std::uint32_t gNumberOfMovesToChoose = 0x03005D78;
 constexpr std::uint32_t gBattleMons = 0x02024084;             // 4 x 0x58
 constexpr std::uint32_t gBattle_BG0_X = 0x02022E14;
 constexpr std::uint32_t gBattle_BG0_Y = 0x02022E16;
-constexpr std::uint32_t gMoveNames = 0x0831977C;              // 13 bytes each
-constexpr std::uint32_t gTypeNames = 0x0831AE38;              // 7 bytes each
-constexpr std::uint32_t gBattleMoves = 0x0831C898;            // 12 bytes each
+constexpr std::uint32_t gMoveNames = 0x083212AC;              // 13 bytes each
+constexpr std::uint32_t gTypeNames = 0x08322968;              // 7 bytes each
+constexpr std::uint32_t gBattleMoves = 0x08324408;            // 12 bytes each
 // Bag / party
 constexpr std::uint32_t gBagPosition = 0x0203CE58;
 constexpr std::uint32_t gBagMenu = 0x0203CE54;
@@ -72,11 +72,11 @@ constexpr std::uint32_t gPlayerPartyCount = 0x020244E9;
 }  // namespace addr
 
 namespace fn {
-constexpr std::uint32_t CB1_Overworld = 0x08085E04;
-constexpr std::uint32_t CB2_Overworld = 0x08085E5C;
-constexpr std::uint32_t CB1_OverworldLink = 0x08086BD8;
-constexpr std::uint32_t CB2_ReturnToField = 0x080860C8;
-constexpr std::uint32_t DoCB1_Overworld = 0x08085DAC;
+constexpr std::uint32_t CB1_Overworld = 0x08085E14;
+constexpr std::uint32_t CB2_Overworld = 0x08085E6C;
+constexpr std::uint32_t CB1_OverworldLink = 0x08086BE8;
+constexpr std::uint32_t CB2_ReturnToField = 0x080860D8;
+constexpr std::uint32_t DoCB1_Overworld = 0x08085DBC;
 constexpr std::uint32_t BattleMainCB2 = 0x08038420;
 constexpr std::uint32_t CB2_InitBattle = 0x08036760;
 constexpr std::uint32_t CB2_HandleStartBattle = 0x08036FAC;
@@ -85,46 +85,46 @@ constexpr std::uint32_t HandleInputChooseMove = 0x08057BFC;
 constexpr std::uint32_t HandleInputChooseTarget = 0x08057824;
 constexpr std::uint32_t PlayerHandleYesNoInput = 0x080599D4;
 constexpr std::uint32_t HandleMoveSwitching = 0x08058138;
-constexpr std::uint32_t SafariHandleInputChooseAction = 0x081593D8;
-constexpr std::uint32_t Menu_ProcessInput = 0x0819856C;
-constexpr std::uint32_t Menu_ProcessInputNoWrap = 0x081985D8;
-constexpr std::uint32_t ProcessMenuInput_other = 0x08198658;
-constexpr std::uint32_t Menu_ProcessInputNoWrapAround_other = 0x081986C4;
-constexpr std::uint32_t Menu_ProcessInputNoWrapClearOnChoose = 0x08198C58;
-constexpr std::uint32_t Menu_ProcessGridInput = 0x08199334;
-constexpr std::uint32_t ListMenuDummyTask = 0x081AE458;
-constexpr std::uint32_t ListMenu_ProcessInput = 0x081AE604;
-constexpr std::uint32_t WaitForAorBPress = 0x0809AC98;
-constexpr std::uint32_t IsFieldMessageBoxHidden = 0x0809833C;
-constexpr std::uint32_t Task_HandleYesNoInput = 0x080E215C;
-constexpr std::uint32_t Task_HandleMultichoiceInput = 0x080E2058;
-constexpr std::uint32_t HandleStartMenuInput = 0x0809FAC4;
-constexpr std::uint32_t Task_ShowStartMenu = 0x0809FA34;
-constexpr std::uint32_t CB2_BagMenuRun = 0x081AAD5C;
-constexpr std::uint32_t Task_BagMenu_HandleInput = 0x081ABD28;
-constexpr std::uint32_t CB2_UpdatePartyMenu = 0x081B01B0;
+constexpr std::uint32_t SafariHandleInputChooseAction = 0x081590A4;
+constexpr std::uint32_t Menu_ProcessInput = 0x08198198;
+constexpr std::uint32_t Menu_ProcessInputNoWrap = 0x08198204;
+constexpr std::uint32_t ProcessMenuInput_other = 0x08198284;
+constexpr std::uint32_t Menu_ProcessInputNoWrapAround_other = 0x081982F0;
+constexpr std::uint32_t Menu_ProcessInputNoWrapClearOnChoose = 0x08198884;
+constexpr std::uint32_t Menu_ProcessGridInput = 0x08198F60;
+constexpr std::uint32_t ListMenuDummyTask = 0x081AE094;
+constexpr std::uint32_t ListMenu_ProcessInput = 0x081AE240;
+constexpr std::uint32_t WaitForAorBPress = 0x0809ACA8;
+constexpr std::uint32_t IsFieldMessageBoxHidden = 0x0809834C;
+constexpr std::uint32_t Task_HandleYesNoInput = 0x080E1DD4;
+constexpr std::uint32_t Task_HandleMultichoiceInput = 0x080E1CD0;
+constexpr std::uint32_t HandleStartMenuInput = 0x0809FAD8;
+constexpr std::uint32_t Task_ShowStartMenu = 0x0809FA48;
+constexpr std::uint32_t CB2_BagMenuRun = 0x081AA988;
+constexpr std::uint32_t Task_BagMenu_HandleInput = 0x081AB968;
+constexpr std::uint32_t CB2_UpdatePartyMenu = 0x081AFDEC;
 constexpr std::uint32_t CB2_MainMenu = 0x0802F6B0;
 constexpr std::uint32_t Task_HandleMainMenuInput = 0x0803024C;
-constexpr std::uint32_t CB2_InitTitleScreen = 0x080AA7A4;
-constexpr std::uint32_t TitleScreenMainCB2 = 0x080AAB2C;   // title_screen.o MainCB2
-constexpr std::uint32_t OptionMenuMainCB2 = 0x080BA4B0;    // option_menu.o MainCB2
-constexpr std::uint32_t SummaryMainCB2 = 0x081BFAB4;       // pokemon_summary_screen.o
-constexpr std::uint32_t CB2_PokeStorage = 0x080C7D54;
-constexpr std::uint32_t CB2_Pokedex = 0x080BB774;
-constexpr std::uint32_t CB2_NamingScreen = 0x080E4F58;
-constexpr std::uint32_t CB2_BuyMenu = 0x080DFD64;
-constexpr std::uint32_t CB2_TrainerCard = 0x080C2710;
-constexpr std::uint32_t CB2_Pokenav = 0x081C7400;
-constexpr std::uint32_t CB2_EasyChatScreen = 0x0811A278;
-constexpr std::uint32_t CB2_ContestMain = 0x080D823C;
-constexpr std::uint32_t CB2_PlayBlender = 0x08081898;
-constexpr std::uint32_t CB2_SlotMachine = 0x0812A670;
-constexpr std::uint32_t CB2_Roulette = 0x08140238;
-constexpr std::uint32_t CB2_FlyMap = 0x081248D4;
-constexpr std::uint32_t CB2_PyramidBag = 0x081C501C;
-constexpr std::uint32_t CB2_FrontierPass = 0x080C5438;
-constexpr std::uint32_t CB2_FactorySelect = 0x0819A4C8;
-constexpr std::uint32_t CB2_MailRead = 0x08121C64;
+constexpr std::uint32_t CB2_InitTitleScreen = 0x080AA7B8;
+constexpr std::uint32_t TitleScreenMainCB2 = 0x080AAB40;   // title_screen.o MainCB2
+constexpr std::uint32_t OptionMenuMainCB2 = 0x080BA4C4;    // option_menu.o MainCB2
+constexpr std::uint32_t SummaryMainCB2 = 0x081BF6F0;       // pokemon_summary_screen.o
+constexpr std::uint32_t CB2_PokeStorage = 0x080C79C8;
+constexpr std::uint32_t CB2_Pokedex = 0x080BB79C;
+constexpr std::uint32_t CB2_NamingScreen = 0x080E4BE0;
+constexpr std::uint32_t CB2_BuyMenu = 0x080DF9DC;
+constexpr std::uint32_t CB2_TrainerCard = 0x080C24F4;
+constexpr std::uint32_t CB2_Pokenav = 0x081C703C;
+constexpr std::uint32_t CB2_EasyChatScreen = 0x08119EBC;
+constexpr std::uint32_t CB2_ContestMain = 0x080D7EB4;
+constexpr std::uint32_t CB2_PlayBlender = 0x08081890;
+constexpr std::uint32_t CB2_SlotMachine = 0x0812A2B4;
+constexpr std::uint32_t CB2_Roulette = 0x0813FE94;
+constexpr std::uint32_t CB2_FlyMap = 0x08124518;
+constexpr std::uint32_t CB2_PyramidBag = 0x081C4C58;
+constexpr std::uint32_t CB2_FrontierPass = 0x080C50AC;
+constexpr std::uint32_t CB2_FactorySelect = 0x0819A0F4;
+constexpr std::uint32_t CB2_MailRead = 0x081218A8;
 }  // namespace fn
 
 // Struct offsets (pokeemerald c2dcc629).

@@ -6,6 +6,8 @@ extern "C" void gf_ReadFlash_Core(void);
 extern "C" void gf_VerifyFlashSector_Core(void);
 extern "C" void gf_rfu_STC_fastCopy(void);
 
+// BPEF (France): ROM addresses below are the USA values +0x8FD4 (audio/libs block),
+// each checked to land on a valid function prologue in the FR ROM.
 namespace emerald {
 inline bool ram_matches_rom(uint32_t ram_pc, uint32_t rom_pc, uint32_t size) {
     for (uint32_t offset=0; offset<size; ++offset)
@@ -16,16 +18,16 @@ inline bool ram_matches_rom(uint32_t ram_pc, uint32_t rom_pc, uint32_t size) {
 // callback guard keep reused stack slots from invoking stale native code.
 // Shared by the regular runner and each independent multiplayer instance.
 inline int ram_dispatch(uint32_t pc, int thumb) {
-    constexpr uint32_t read_flash1=0x082E1A6C, callback=0x03007844;
-    constexpr uint32_t read_core=0x082E1AB0, core_size=0x22;
+    constexpr uint32_t read_flash1=0x082EAA40, callback=0x03007844;
+    constexpr uint32_t read_core=0x082EAA84, core_size=0x22;
     // VerifyFlashSector{,NBytes} copy this position-independent 0x30-byte
     // routine to their own stack buffer before comparing programmed bytes.
-    constexpr uint32_t verify_core=0x082E1B70, verify_size=0x30;
+    constexpr uint32_t verify_core=0x082EAB44, verify_size=0x30;
     if (!thumb) return 0;
     // rfu_initializeAPI copies this position-independent payload helper into
     // gRfuFixed->fastCopyBuffer. Validate the live RAM before using its ROM
     // translation, just as for the copied flash callbacks below.
-    if (pc==0x03004274 && ram_matches_rom(pc,0x082E53F4,0x30)) {
+    if (pc==0x03004274 && ram_matches_rom(pc,0x082EE3C8,0x30)) {
         gf_rfu_STC_fastCopy(); return 1;
     }
     if (bus_read_u32(callback)==(pc|1u) && ram_matches_rom(pc,read_flash1,4)) {

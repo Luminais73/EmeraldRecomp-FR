@@ -213,7 +213,7 @@ else()
     set(EMERALD_TARGET EmeraldRecomp)
 endif()
 add_gba_variant(${EMERALD_TARGET} emerald 19892 "EmeraldRecomp"
-    "Pokemon Emerald (USA)" "f3ae088181bf583e55daf962a92bb46f4f1d07b7" 0x1F1C08FB)
+    "Pokemon Emerald (France)" "ca666651374d89ca439007bed54d839eb7bd14d0" 0xA3FDCCB1)
 if(GBARECOMP_NETPLAY AND NOT ANDROID)
     gbarecomp_target_netplay_view_probe(${EMERALD_TARGET} tests/netplay_view_probe.cpp)
 endif()

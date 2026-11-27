@@ -97,7 +97,7 @@ int emerald_main(int argc, char** argv) {
     gbarecomp::RunOptions opts;
     opts.launcher_game_version = GBARECOMP_GAME_VERSION;
 #if defined(GBAGAME_NETPLAY)
-    opts.netplay=gbarecomp::make_gba_netplay_launch("emerald-usa",GBARECOMP_NETPLAY_BUILD_ID,
+    opts.netplay=gbarecomp::make_gba_netplay_launch("emerald-fra",GBARECOMP_NETPLAY_BUILD_ID,
         "a9dec84dfe7f62ab2220bafaef7479da0929d066ece16a6885f6226db19085af",emerald::setup_link_instance);
     opts.netplay->supported_media=(1u<<static_cast<unsigned>(gbarecomp::GbaLinkMedium::Cable))|
         (1u<<static_cast<unsigned>(gbarecomp::GbaLinkMedium::Wireless));
@@ -113,7 +113,7 @@ int emerald_main(int argc, char** argv) {
     // CRC32 of the pinned ROM (same dump the SHA-1 gates on); the
     // launcher's GAME card uses it for its "ROM verified" check.
     opts.builtin_rom_crc32 = GBARECOMP_BUILTIN_CRC32;
-    opts.mod_game_id       = "pokemon-emerald-us";
+    opts.mod_game_id       = "pokemon-emerald-fr";
     opts.mod_owns_adaptive_view = true;
     opts.max_view_width = emerald::kMaxViewWidth;
     opts.max_resize_view_width = emerald::kMaxViewWidth;

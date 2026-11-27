@@ -1,3 +1,10 @@
+> **Unofficial French (BPEF) adaptation** of mstan/EmeraldRecomp.
+> Expected ROM SHA-1: ca666651374d89ca439007bed54d839eb7bd14d0.
+> Function addresses were remapped heuristically from the USA symbols:
+> expect rough edges. The widescreen/RTC mods are untested on this ROM.
+> This fork no longer builds for the USA ROM.
+> Not affiliated with Nintendo, Game Freak or The Pokémon Company.
+
 # EmeraldRecomp — Pokémon Emerald, Recompiled
 
 <a href="https://recomplauncher.com/game/emeraldrecomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>

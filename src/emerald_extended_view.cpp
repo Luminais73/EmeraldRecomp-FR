@@ -4,17 +4,17 @@
 
 namespace emerald {
 namespace {
-// USA Emerald, SHA-1 f3ae088181bf583e55daf962a92bb46f4f1d07b7.
-// Addresses: variants/emerald/symbols/BPEE_symbols.toml. Structure/asset
+// France Emerald (BPEF, remapped from USA addresses), SHA-1 ca666651374d89ca439007bed54d839eb7bd14d0.
+// Addresses: variants/emerald/symbols/BPEF_symbols.toml. Structure/asset
 // layouts: pinned pret/pokeemerald include/global.fieldmap.h, field_camera.c.
 // The reference is used as a data-format description, never executed here.
 constexpr std::uint32_t kMain = 0x030022C0;
-constexpr std::uint32_t kOverworld = 0x08085E5C;
+constexpr std::uint32_t kOverworld = 0x08085E6C;
 constexpr std::uint32_t kMapHeader = 0x02037318;
 constexpr std::uint32_t kBackupMap = 0x03005DC0;
 constexpr std::uint32_t kSaveBlock1Ptr = 0x03005D8C;
 constexpr std::uint32_t kCameraOffset = 0x03000E20;
-constexpr std::uint32_t kMapGroups = 0x08486578;
+constexpr std::uint32_t kMapGroups = 0x0848B464;
 constexpr int kMapPadding = 7;
 
 int floor8(int value) { return value >= 0 ? value / 8 : -((-value + 7) / 8); }
@@ -171,7 +171,7 @@ struct Map {
     // described by this ROM's door graphics table and palette assignments.
     bool door_entries(int tile_x, int tile_y, const std::uint16_t actual[3]) const {
         if (actual[0] != 0 || (actual[1] & 0x0FFF) != 0 || (actual[2] & 1023) < 1008) return false;
-        constexpr std::uint32_t table = 0x08497174;
+        constexpr std::uint32_t table = 0x0849C060;
         if (!m.bytes(table, 648)) return false;
         const int mx = floor2(tile_x), my = floor2(tile_y);
         for (int down = 0; down <= 1; ++down) for (int across = 0; across <= 1; ++across) {

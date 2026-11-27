@@ -1,0 +1,14 @@
+# emerald_fra.toml — region overrides for Pokémon Émeraude France (BPEF).
+#
+# Layered on top of ../game.toml (config/<short_name>_<region>.toml =
+# config/emerald_fra.toml). SHA-1 of a user-dumped FR cartridge
+# (no decomp build target exists to cross-check against).
+
+[rom]
+sha1  = "ca666651374d89ca439007bed54d839eb7bd14d0"
+
+[save]
+type = "flash1m"    # 1 Mbit (128 KB) flash + RTC on the Emerald cart
+size = "0x20000"
+
+[quirks]

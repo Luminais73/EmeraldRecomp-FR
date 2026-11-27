@@ -6,7 +6,7 @@
 namespace {
 
 constexpr std::uint32_t kRtcCalcLocalTime = 0x0802F588u;
-constexpr std::uint32_t kInitClockWithRtc = 0x08135130u;
+constexpr std::uint32_t kInitClockWithRtc = 0x08134D74u;
 
 constexpr std::uint32_t kSaveBlock2Ptr = 0x03005D90u;
 constexpr std::uint32_t kLocalTimeOffset = 0x98u;
