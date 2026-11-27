@@ -3,11 +3,11 @@
     "format": 1,
     "game": {
         "kind": "iso",
-        "label": "Your Pokémon Emerald (USA) ROM (.gba).",
+        "label": "Your Pokémon Emerald (France) ROM (.gba).",
         "dumps": [
             {
-                "name": "USA",
-                "crc32": "1f1c08fb"
+                "name": "FRA",
+                "crc32": "a3fdccb1"
             }
         ]
     },

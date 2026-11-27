@@ -1,124 +1,157 @@
-# EmeraldRecomp — Pokémon Emerald, Recompiled
+# EmeraldRecomp (FR) — Pokémon Version Émeraude, Recompiled
 
-<a href="https://recomplauncher.com/game/emeraldrecomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
-
-> _This recompilation is a **byproduct of developing
-> [gbarecomp](https://github.com/mstan/gbarecomp)** — the games are the proving ground, the framework is the goal.
-> **These are in-development previews, not finished ports — expect rough
-> edges**, and depth will keep landing over months, not days. My time for any
-> one title is limited, so I ask for your patience. Contributions are welcome —
-> testing, issues, and PRs to the game or framework all help and will
-> accelerate this game's polish. More on the why at:
-> [Recomp + AI: 5 Months Later »](https://1379.tech/recomp-ai-5-months-later/)_
-
-Static recompilation of **Pokémon Emerald** (Game Boy Advance) to native PC, built
-on the [`gbarecomp`](https://github.com/mstan/gbarecomp) framework.
-
-Its Gen3 siblings live in
-[`FireRedLeafGreenRecomp`](https://github.com/mstan/FireRedLeafGreenRecomp) (FireRed + LeafGreen) and
-[`RubySapphireRecomp`](https://github.com/mstan/RubySapphireRecomp) (Ruby + Sapphire).
-
-> ### Status — playable bring-up (v0.0.1), and self-improving
+> **Unofficial French (BPEF) adaptation** of
+> [mstan/EmeraldRecomp](https://github.com/mstan/EmeraldRecomp), built on the
+> [`gbarecomp`](https://github.com/mstan/gbarecomp) framework.
+> It targets the **French ROM** (SHA-1 `ca666651374d89ca439007bed54d839eb7bd14d0`)
+> and **no longer builds for the USA ROM**.
 >
-> This is a **static-recompilation base + runner**, not a finished port. Emerald
-> **boots through the BIOS intro to the title screen and into gameplay**. It is
-> **early** — not every code path is statically recompiled yet, and content has
-> not been exhaustively tested. (Emerald's RTC and its larger battle/contest engine
-> are the notable deltas from the other Gen3 games.)
+> Function addresses were **remapped heuristically** from the USA symbols, not
+> byte-aligned: expect rough edges. Not affiliated with Nintendo, Game Freak or
+> The Pokémon Company, nor with the upstream author.
+
+Static recompilation of **Pokémon Version Émeraude** (Game Boy Advance, France)
+to native PC. This repository contains only original recompiler/runtime code
+and symbol metadata. **No ROM, no BIOS and no ROM-derived generated code is
+included**: you supply your own legally-obtained dumps and generate the game
+code locally.
+
+> ### Status — playable bring-up (FR v0.1.0)
 >
-> **It gets better the more you play.** Any code path the static recompiler hasn't
-> covered runs through a built-in **interpreter the first time it's hit**, then is
-> **JIT-compiled to native** (in-process, no toolchain needed) and **remembered on
-> disk** — so the next launch runs it natively from the start. Interpreted once,
-> native ever after; coverage grows toward fully-native as the game is played. See
-> [How it self-improves](#how-it-self-improves).
+> The game boots through the BIOS intro to the title screen and into gameplay.
+> It is **early**: not every code path is statically recompiled, and the FR
+> adaptation has not been exhaustively tested (saves, battles, contests, link
+> features). The upstream USA port is the reference; this fork may lag behind it.
+>
+> Any code path the static recompiler hasn't covered runs through a built-in
+> interpreter the first time it is hit, is then JIT-compiled to native and
+> remembered on disk (see [How it self-improves](#how-it-self-improves)). With
+> the heuristic FR remap this happens more often than upstream.
 
 ---
 
-## Screenshots
+## What is different from upstream
 
-| Pokémon Emerald — title screen | Pokémon Emerald — a wild encounter |
-|---|---|
-| ![Pokémon Emerald — title screen, native recompiled build](docs/screenshots/emerald-title.png) | ![Pokémon Emerald — a wild encounter, running natively](docs/screenshots/emerald-gameplay.png) |
-
-*Native recompiled builds (no emulator), captured running the original ROM.*
-
----
+| Area | This fork |
+|------|-----------|
+| ROM | French (BPEF) only. SHA-1/CRC32 are built into the executable. |
+| Symbols | `variants/emerald/symbols/BPEF_*.toml` plus remapped `*.tsv`, see [`BPEF_mapping_report.md`](variants/emerald/symbols/BPEF_mapping_report.md). 52 functions (27 ambiguous, 25 unresolved) were omitted, and ROM data symbols are missing (only RAM/IO symbols are kept). |
+| Mods | Manifests retargeted to `pokemon-emerald-fr`. **Widescreen and Absolute RTC patch the game with USA addresses and are untested on FR**: disable them if you see glitches. |
+| Netplay | Uses a French-only build identity: both peers need this fork's build and the FR ROM. It cannot link with USA builds. Untested on FR. |
+| Android / Linux | Not adapted and not tested in this fork. |
+| Releases | Windows packaging script: [`tools/make_release_fr.ps1`](tools/make_release_fr.ps1). No prebuilt binaries are provided here; build from source. |
 
 ## What "static recompilation" means here
 
 The ROM's **ARM7TDMI machine code is statically translated to native C** — every
-function the game runs becomes a real generated C function. Unlike most recomp
-projects, **the GBA BIOS is recompiled and executed too** (not HLE'd or stubbed),
-so the boot sequence and interrupt/SWI handlers run as real recompiled code. The
-rest of the console — the PPU (graphics), APU + M4A sound engine, DMA, timers, the
-cartridge flash save chip + RTC, and hardware I/O — is modeled by the `gbarecomp`
-runtime.
+function the game runs becomes a real generated C function. **The GBA BIOS is
+recompiled and executed too** (not HLE'd or stubbed), so the boot sequence and
+interrupt/SWI handlers run as real recompiled code. The rest of the console —
+PPU, APU + M4A sound engine, DMA, timers, the flash save chip + RTC, and
+hardware I/O — is modeled by the `gbarecomp` runtime.
 
-Only **symbol metadata** (function names, addresses, sizes) from the
-[`pret/pokeemerald`](https://github.com/pret/pokeemerald) decompilation enters this
-repo — never its C source, build output, or toolchain. **The ROM is never
-redistributed**; you supply your own legally-dumped copy.
+Only **symbol metadata** (function names, addresses, sizes) derived from the
+[`pret/pokeemerald`](https://github.com/pret/pokeemerald) decompilation enters
+this repo — never its C source, build output, or toolchain.
 
-## ROM
+## ROM and BIOS
 
-| Target          | Game            | ROM (USA) | SHA-1                                      | Debug port |
-|-----------------|-----------------|-----------|-------------------------------------------|------------|
-| `EmeraldRecomp` | Pokémon Emerald | USA       | `f3ae088181bf583e55daf962a92bb46f4f1d07b7` | 19892      |
+| Item | Game | Region | SHA-1 | CRC32 |
+|------|------|--------|-------|-------|
+| ROM  | Pokémon Version Émeraude | France (BPEF) | `ca666651374d89ca439007bed54d839eb7bd14d0` | `A3FDCCB1` |
+| BIOS | GBA system ROM (16 KB) | any | `300c20df6731a33952ded8c436f7f186d25d3492` | — |
 
-The runtime **refuses to launch on an unrecognized ROM** — the SHA-1 must match.
+Debug port: `19892`. The runtime **refuses to launch on an unrecognized ROM or
+BIOS**: the SHA-1 must match.
 
 ## Quick start
 
-1. Download the latest `EmeraldRecomp-windows-x64` zip from
-   [Releases](../../releases) and extract it (or build from source — see below).
-2. Run `EmeraldRecomp`.
-3. Supply your own **legally-obtained** Pokémon Emerald (USA) ROM when prompted.
-   The path is cached next to the exe for future launches.
-4. Play. Early on you may briefly see the interpreter warm up new code paths; once
+1. Build from source (below).
+2. Run `build\EmeraldRecomp.exe` from the `build` folder (it needs its
+   `assets` and `mods` folders next to it).
+3. Pick your own French ROM and your own GBA BIOS when prompted. The paths are
+   cached next to the exe.
+4. Play. You may briefly see the interpreter warm up new code paths; once
    warmed (and cached), they run native.
 
-## Android saved games
+## Building from source
 
-Use **Saved game** on the launch screen to import or export a raw `.sav` file
-with Android's file picker. Quit the game to return to that screen. If setup
-is normally skipped, press and hold the app icon and choose **Saved game**
-on launchers that support app shortcuts.
+**Prerequisites (Windows):** [MSYS2](https://www.msys2.org/) with the mingw64
+toolchain (`gcc`/`g++`), CMake, Ninja and SDL2:
 
-Import accepts a 128 KiB Emerald native save and keeps the previous save as
-an exportable backup. Execution save states are separate. Save transfers stay
-locked while the game is running, including while it is backgrounded.
+```
+pacman -S --needed mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-SDL2
+```
 
-**Mods → Gameplay Diagnostics → Record Gameplay** controls the bounded local
-troubleshooting recorder. It starts enabled and remembers your choice
-independently of adaptive widescreen.
+The commands below use `cmd.exe` syntax (`^` continues a line) with
+`C:\msys64\mingw64\bin` on `PATH`.
 
-## Multiplayer: Link Cable and Wireless Adapter
+**1. Clone with submodules**
 
-EmeraldRecomp supports **two-player Emerald ↔ Emerald netplay** with a virtual
-**Link Cable** or **Wireless Adapter**. Each peer simulates both GBAs and the
-local link hardware; `recomp-net` exchanges controller inputs using delay-sync
-or rollback. LAN / Direct IP and Internet lobbies use the same simulation.
+```
+git clone --recurse-submodules
+https://github.com/Luminais73/EmeraldRecomp-FR.git
+```
 
-1. Use matching builds and the supported Emerald USA ROM on both machines.
-2. Open **Netplay**, create or join a lobby, and use a separate trainer save
-   for each player.
-3. The host selects **Lobby Settings → Connection type**: **Link Cable**
-   (default) or **Wireless Adapter**. All players inherit the host's choice.
-4. Start the session, then use the corresponding upstairs Pokémon Center
-   desk. Wireless Adapter enables the **Union Room**; the original game's
-   progression and party requirements still apply.
+**2. Supply your files** (both are gitignored and never committed):
 
-Cable multiplayer has been play-tested. Wireless currently has validated Union
-Room entry, mutual discovery and contact, deterministic replay, and input
-netplay under simulated latency/jitter. Full wireless trades/battles and all
-RFU recovery behavior have not yet been qualified. See the engine's
-[wireless validation and limits](https://github.com/mstan/gbarecomp/blob/main/docs/WIRELESS.md).
+- ROM: `variants\emerald\roms\emerald_fra.gba`
+- BIOS: `gbarecomp\bios\gba_bios.bin`
 
-**v0.1.1** binaries include experimental Wireless Adapter Union Room support;
-**v0.1.0** contains cable support only. Merging source does not replace old
-release downloads. FireRed/LeafGreen/Ruby/Sapphire cross-version linking,
-larger lobbies and Single-Pak multiboot are future work.
+**3. Build the recompiler**
+
+```
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target gba_recompile
+```
+
+**4. Generate the game code from your ROM** (the output is ROM-derived: it is
+gitignored and must never be published):
+
+```
+build\gbarecomp_build\gba_recompile.exe ^
+  --rom variants\emerald\roms\emerald_fra.gba ^
+  --config variants\emerald\game.toml ^
+  --config variants\emerald\symbols\BPEF_symbols.toml ^
+  --config variants\emerald\symbols\BPEF_reviewed_seeds.toml ^
+  --symbols variants\emerald\symbols\imported_symbols.tsv ^
+  --data-symbols variants\emerald\symbols\imported_data_symbols.tsv ^
+  --out variants\emerald\generated
+```
+
+`game.toml` must be the first `--config`: it is the base, the other two are
+overlays. The output is `recompiled_000.cpp`…`recompiled_063.cpp`,
+`dispatch_table.cpp` and `recompiled.h`.
+
+**5. Generate the recompiled BIOS** (derived from your BIOS dump, never
+published either):
+
+```
+build\gbarecomp_build\gba_recompile.exe ^
+  --bios gbarecomp\bios\gba_bios.bin ^
+  --config gbarecomp\bios\gba_bios.toml ^
+  --out gbarecomp\src\runtime\generated_bios
+```
+
+**6. Build the game**
+
+```
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target EmeraldRecomp
+```
+
+The recompiled code is split in 64 translation units: expect a long compile
+(use `-j 4` if you are short on RAM). The executable is `build\EmeraldRecomp.exe`.
+
+**Troubleshooting**
+
+- `undefined reference to kDispatchTable` or `gf_ReadFlash…`: step 4 was not
+  run, or `variants\emerald\generated\` is empty.
+- `control-flow entries into [[data_range]]`: a `data_range` in
+  `BPEF_symbols.toml` overlaps real code. Check the reported addresses against
+  the ROM.
+- *ROM not recognized*: the SHA-1/CRC32 passed to `add_gba_variant` in
+  `CMakeLists.txt` and in `recomplauncher.json` must match your ROM.
 
 ## Controls
 
@@ -132,102 +165,76 @@ larger lobbies and Single-Pak multiboot are future work.
 
 Save states: **Shift+F1–F9** save to a slot, **F1–F9** load it.
 
+## Mods
+
+The bundled mod catalog is in `mods/preloaded`. **Gameplay Diagnostics** records
+a bounded local troubleshooting log and can be turned off in the launcher. The
+[overworld widescreen experiment](docs/WIDESCREEN_EXPERIMENT.md) and
+**Absolute RTC** were written for the USA ROM; their hardcoded addresses have
+not been remapped, so treat them as experimental on this ROM.
+
+## Multiplayer
+
+Upstream supports two-player Link Cable / Wireless Adapter netplay through
+`recomp-net` (see [`docs/NETPLAY.md`](docs/NETPLAY.md) and the engine's
+[wireless validation and limits](https://github.com/mstan/gbarecomp/blob/main/docs/WIRELESS.md)).
+In this fork it is **untested** with the French ROM, and both players must run
+the same build of this fork.
+
 ## How it self-improves
 
 `gbarecomp`'s coverage is honest: a path that wasn't statically recompiled is
-**bridged through the interpreter** the first time, *loudly*, then healed:
+**bridged through the interpreter** the first time, loudly, then healed:
 
 - **First hit:** the interpreter runs the missed function (correct, just not
-  native) and the runtime records it.
-- **Heal:** the function is **JIT-compiled to native in-process** via a
-  toolchain-less backend (sljit) — no compiler required on your machine.
+  native) and the runtime records it (a `[gbarecomp:dispatch] MISS` line, and
+  `dispatch_misses.log` next to the exe).
+- **Heal:** the function is JIT-compiled to native in-process via a
+  toolchain-less backend (sljit).
 - **Persist:** the healed path is written to a per-ROM cache
-  (`recomp_cache/<rom-sha1>/`), so **the next launch re-JITs it up front** and it
-  runs native from the start.
+  (`recomp_cache/<rom-sha1>/`), so the next launch compiles it up front.
 
-The result is a game that converges toward fully-native execution the more it's
-played, and **stays** improved across launches. A handful of instruction patterns
-the JIT can't lower yet stay on the interpreter (precision over recall); those are
-emitter gaps that close over time. Self-improvement is on by default; set
+A handful of instruction patterns the JIT can't lower yet stay on the
+interpreter. Self-improvement is on by default; set
 `GBARECOMP_SELFHEAL_RECOMPILE=0` for a pure-interpreter run.
 
-## Building from source
+If the game crashes or freezes at a specific place, please open an issue with
+where it happens and the `MISS` addresses from the console: they point to the
+symbol or `data_range` entries that need fixing in `BPEF_*.toml`.
 
-The [overworld widescreen experiment](docs/WIDESCREEN_EXPERIMENT.md)
-adds Fit to window, 16:9, 21:9 and 32:9 choices through the Mods catalog. This
-version expands scenery and live NPC visibility. Starting with v0.0.6, Fit also
-fills portrait windows, overworld menus anchor to the viewport edges, and door
-animations retain expanded scenery. Distant object spawning and
-field effects retain the game's original limits; unsupported scenes use the
-original centered view. Fresh installations enable the bundled mod with Fit
-to window; existing saved mod choices are preserved.
+## RecompLauncher manifest
 
-**Prerequisites (Windows):** [MSYS2](https://www.msys2.org/) with the mingw64
-toolchain (`gcc`/`g++`), CMake 3.16+, Ninja, and SDL2 (mingw64 package). Builds
-are invoked from PowerShell with the mingw64 toolchain on `PATH`.
+`recomplauncher.json` describes the French ROM (CRC32 `a3fdccb1`) and starts the
+executable with `--rom`. Choose your own GBA BIOS in the game setup on first
+launch.
 
-**1. Clone this repo next to `gbarecomp`** (the game repo builds against the
-sibling engine checkout on `main`):
+## Credits
 
-```
-git clone https://github.com/mstan/gbarecomp.git
-git clone https://github.com/mstan/EmeraldRecomp.git
-cd EmeraldRecomp
-```
-
-**2. Supply your ROM** at `variants/emerald/roms/emerald_usa.gba` (SHA-1 above).
-ROMs are gitignored and never committed.
-
-**3. Recompile + build.** The committed `variants/emerald/symbols/*.toml` are the
-importer output, so you can regenerate the C and build directly:
-
-```
-# from PowerShell, mingw64 on PATH
-gba_recompile --rom variants/emerald/roms/emerald_usa.gba \
-              --config variants/emerald/symbols/emerald_usa.toml \
-              --out variants/emerald/generated
-cmake -S . -B build -G Ninja
-cmake --build build --target EmeraldRecomp
-```
-
-(`gba_recompile` is built from the `gbarecomp` checkout; see that repo's README.)
-The recompiled translation unit is large — expect a multi-minute compile.
+- [mstan](https://github.com/mstan): [EmeraldRecomp](https://github.com/mstan/EmeraldRecomp)
+  and the [gbarecomp](https://github.com/mstan/gbarecomp) framework this fork is
+  built on. Please also read the upstream README for the original project's
+  scope and status.
+- [pret/pokeemerald](https://github.com/pret/pokeemerald): the decompilation
+  whose symbol metadata (names, addresses, sizes) the USA/FR symbol tables are
+  derived from.
 
 ## License
 
-For this project's code covered by the [PolyForm Noncommercial License](LICENSE),
-[PERMISSIONS.md](PERMISSIONS.md) grants standing permission for voluntary
-donations, sponsorships, and advertising revenue, including support for broader
-development initiatives. Payment must not buy access to the software, games
-built with it, or their updates, features, or game content, including early access.
-
-Matthew Stanley has authority from the relevant copyright holders to grant
-these permissions for the project's PolyForm-covered code. Third-party
-components and code explicitly licensed under other terms retain those terms.
-
-PolyForm Noncommercial 1.0.0 — see [`LICENSE`](LICENSE). Third-party
-components retain their own licenses.
+This project's code is covered by the
+[PolyForm Noncommercial License 1.0.0](LICENSE). [PERMISSIONS.md](PERMISSIONS.md)
+grants standing permission for voluntary donations, sponsorships and
+advertising revenue; payment must not buy access to the software, games built
+with it, or their updates, features or content, including early access.
+Third-party components retain their own licenses. Keep `LICENSE` and
+`PERMISSIONS.md` with any redistribution.
 
 ## Legal
 
-This project contains **no copyrighted ROM data, no Nintendo BIOS, and no decomp
-source** — only original recompiler/runtime code and symbol metadata. **You must
-supply your own legally-dumped ROM** (and BIOS, where the runtime requires one).
-Pokémon and Emerald are trademarks of Nintendo / Game Freak / The Pokémon Company;
-this project is an unaffiliated, non-commercial preservation and research effort.
-
----
-
-<p align="center">
-  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
-</p>
-
-<p align="center">
-  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
-</p>
-
-## RecompLauncher
-
-The release manifest starts the Windows executable or Linux AppImage with your
-Pokémon Emerald USA ROM through `--rom`. Choose your own GBA BIOS in the game
-setup on first launch.
+This project contains **no copyrighted ROM data, no Nintendo BIOS, and no
+decomp source** — only original recompiler/runtime code and symbol metadata.
+**You must supply your own legally-dumped ROM and BIOS.** Code generated from
+them (`variants/emerald/generated/`, `gbarecomp/src/runtime/generated_bios/`)
+is derived from copyrighted material and must not be redistributed. Pokémon
+and Émeraude are trademarks of Nintendo / Game Freak / The Pokémon Company;
+this project is an unaffiliated, non-commercial preservation and research
+effort.

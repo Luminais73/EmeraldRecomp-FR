@@ -50,7 +50,7 @@ void ObjectView::dormant(const ViewMemory& m, const FieldView& field) {
         active[active_count++] = key;
         const auto* region = visible_map(o[10], o[9]);
         const auto* s = o[4] < 64 ? m.bytes(kSprites + o[4] * 68, 68) : nullptr;
-        const auto info = m.u32(0x08505620 + o[5] * 4);
+        const auto info = m.u32(0x0850A50C + o[5] * 4);
         const auto* gfx = m.bytes(info, 36);
         if (!region || !s || !(s[62] & 1) || !gfx || o[5] >= 239) continue;
         const int w = s16(gfx+8), h = s16(gfx+10);
@@ -103,7 +103,7 @@ void ObjectView::dormant(const ViewMemory& m, const FieldView& field) {
                 graphics = m.u16(save + 0x139C + (0x10 + graphics - 240)*2) & 255;
             }
             int foot_x = s16(t+4)*16+8, foot_y = s16(t+6)*16+16;
-            if (const auto* facing = m.bytes(0x085055CD + movement, 1)) direction = *facing;
+            if (const auto* facing = m.bytes(0x0850A4B9 + movement, 1)) direction = *facing;
             const auto cached = poses_.find(key);
             if (cached != poses_.end() && cached->second.template_x == s16(t+4) &&
                 cached->second.template_y == s16(t+6)) {
@@ -112,16 +112,16 @@ void ObjectView::dormant(const ViewMemory& m, const FieldView& field) {
                 graphics = cached->second.graphics; direction = cached->second.direction;
             }
             if (graphics >= 239 || graphics == 69 || direction > 8) continue;
-            const auto info = m.u32(0x08505620 + graphics*4);
+            const auto info = m.u32(0x0850A50C + graphics*4);
             const auto* gfx = m.bytes(info, 36);
             if (!gfx) continue;
             const int w = s16(gfx+8), h = s16(gfx+10);
             if (w < 8 || h < 8 || w > 64 || h > 64 || w%8 || h%8) continue;
             const unsigned slot = gfx[12] & 15, tag = u16(gfx+2);
-            const unsigned resident_tag = slot < 10 ? m.u16(0x0850BDE8 + slot*2) :
+            const unsigned resident_tag = slot < 10 ? m.u16(0x08510CD4 + slot*2) :
                                           slot == 10 ? m.u16(0x020375B6) : 0xFFFF;
             if (resident_tag != tag) continue;
-            const auto* anim_index = m.bytes(0x0850DACC + direction, 1);
+            const auto* anim_index = m.bytes(0x085129B8 + direction, 1);
             if (!anim_index) continue;
             const unsigned anim = (gfx[12] & 0x40) ? 0 : *anim_index;
             const auto command = m.u32(m.u32(info+24) + anim*4);
@@ -133,7 +133,7 @@ void ObjectView::dormant(const ViewMemory& m, const FieldView& field) {
             const int x = region.x*16 + foot_x - w/2 - field.origin_x();
             const int y = region.y*16 + foot_y - h - field.origin_y();
             if (x+w <= left_ || x >= left_+width_ || y+h <= top_ || y >= top_+height_) continue;
-            const auto* priority_data = m.bytes(0x0850E634 + (t[8] & 15), 1);
+            const auto* priority_data = m.bytes(0x08513520 + (t[8] & 15), 1);
             if (!priority_data || *priority_data > 3) continue;
             const unsigned priority = *priority_data;
             bool drawn = false;

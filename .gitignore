@@ -112,3 +112,7 @@ android/app/.cxx/
 signing.local.properties
 *.jks
 *.keystore
+
+*.rar
+*.zip
+recomp_coverage*.json

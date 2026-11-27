@@ -1,4 +1,5 @@
-# game.toml — Pokémon Emerald Version (GBA), USA
+# game.toml — Pokémon Version Émeraude (GBA), France (BPEF)
+# Adapté depuis la config USA ; adresses ROM remappées par heuristique (voir BPEF_mapping_report.md).
 #
 # Paths resolve relative to THIS file's directory (variants/emerald/),
 # per runtime.cpp resolve_config_path.
@@ -6,7 +7,7 @@
 [game]
 name           = "Pokémon Emerald Version"
 short_name     = "emerald"
-default_region = "usa"
+default_region = "fra"
 
 [bios]
 path = "../../../gbarecomp/bios/gba_bios.bin"   # override via --bios
@@ -22,14 +23,16 @@ sha1 = "300c20df6731a33952ded8c436f7f186d25d3492"
 # hle_keep_intro = false
 
 [rom]
-path = "roms/emerald_usa.gba"   # user-provided; gitignored
-# sha1 filled in per region in config/<region>.toml (f3ae0881…).
+# NOTE (FR remap): ROM addresses in this file were converted from the USA values;
+# comments below that cite 0x082E.. / 0x08xx.. refer to USA addresses.
+path = "roms/emerald_fra.gba"   # user-provided; gitignored
+# sha1 filled in per region in config/<region>.toml (ca666651…).
 
 # ── Recompiler program identity (consumed by gba_recompile) ─────────
 #
 # This file is the BASE config for the recompile: it owns [program] and
 # [identity] and wins every conflict with the generated overlays layered
-# on top of it (symbols/BPEE_symbols.toml, symbols/BPEE_reviewed_seeds.toml).
+# on top of it (symbols/BPEF_symbols.toml, symbols/BPEF_reviewed_seeds.toml).
 #
 # Before 2026-08-21 the recompile was driven by the importer's generated
 # symbols/emerald_usa.toml INSTEAD of this file, because only that file had
@@ -37,8 +40,8 @@ path = "roms/emerald_usa.gba"   # user-provided; gitignored
 # hand-authored config, and no reviewed entry could survive an import. The
 # values here are carried over verbatim from that generated file.
 [program]
-name         = "Pokemon Emerald Version (USA)"
-id           = "emerald_usa"
+name         = "Pokemon Emerald Version (France)"
+id           = "emerald_fra"
 load_address = 0x08000000
 size         = 0x01000000
 entry_pc     = 0x08000000
@@ -48,7 +51,7 @@ codegen_shards = 64
 static_resume_all = true
 
 [identity]
-sha1 = "f3ae088181bf583e55daf962a92bb46f4f1d07b7"
+sha1 = "ca666651374d89ca439007bed54d839eb7bd14d0"
 
 [recompiler]
 entry_point   = "0x08000000"
@@ -82,7 +85,7 @@ thumb = []
 # helper class as FRLG's ReadFlash1_stack and beads-mc7.4 (Ruby/Sapphire).
 [[code_copy]]
 runtime_start = 0x03007C74
-source_start  = 0x082E1B70
+source_start  = 0x082EAB44
 size          = 0x30
 name          = "VerifyFlashSector_Core_stack_Buffer"
 note = "VerifyFlashSector stack-copies VerifyFlashSector_Core (save-path verify)"
@@ -101,7 +104,7 @@ note = "THUMB entry of the VerifyFlashSector_Core stack copy above"
 # This supplies guest code coverage, not a Wireless Adapter implementation.
 [[code_copy]]
 runtime_start = 0x03004664
-source_start = 0x082E3554
+source_start = 0x082EC528
 size = 0x960
 name = "IntrSIO32_RfuIntrStruct_block1"
 note = "STWI_init_all DMA copy into gRfuAPIBuffer; beads-5ae.3.19"
@@ -145,41 +148,41 @@ name = "STWI_stop_timer_in_RAM_copy"
 # original guest bodies run unchanged. They report which menu-input routine
 # processed input this frame, so taps map onto the menu actually on screen.
 [[mod_function_hook]]
-addr = 0x0819856C
+addr = 0x08198198
 mode = "thumb"
 note = "Menu_ProcessInput — sMenu live (wrapping)"
 
 [[mod_function_hook]]
-addr = 0x081985D8
+addr = 0x08198204
 mode = "thumb"
 note = "Menu_ProcessInputNoWrap — sMenu live"
 
 [[mod_function_hook]]
-addr = 0x08198658
+addr = 0x08198284
 mode = "thumb"
 note = "ProcessMenuInput_other — sMenu live (wrapping)"
 
 [[mod_function_hook]]
-addr = 0x081986C4
+addr = 0x081982F0
 mode = "thumb"
 note = "Menu_ProcessInputNoWrapAround_other — sMenu live"
 
 [[mod_function_hook]]
-addr = 0x08198C58
+addr = 0x08198884
 mode = "thumb"
 note = "Menu_ProcessInputNoWrapClearOnChoose — Yes/No and similar"
 
 [[mod_function_hook]]
-addr = 0x08199334
+addr = 0x08198F60
 mode = "thumb"
 note = "Menu_ProcessGridInput — grid sMenu live"
 
 [[mod_function_hook]]
-addr = 0x081AE604
+addr = 0x081AE240
 mode = "thumb"
 note = "ListMenu_ProcessInput(listTaskId) — list menu live"
 
 [[mod_function_hook]]
-addr = 0x08085DAC
+addr = 0x08085DBC
 mode = "thumb"
 note = "DoCB1_Overworld — field input processed this frame"
